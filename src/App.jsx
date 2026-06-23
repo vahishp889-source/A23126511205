@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { getNotifications } from "./services/notificationService";
+import FilterBar from "./components/FilterBar";
+
 
 function App() {
   const [notifications, setNotifications] = useState([]);
-
+const [filter, setFilter] = useState("All");
   useEffect(() => {
     getNotifications().then((data) => {
       setNotifications(data.notifications);
@@ -25,11 +27,22 @@ function App() {
   });
 
   const topNotifications = sorted.slice(0, 10);
+
+
+   const filteredNotifications =
+  filter === "All"
+    ? topNotifications
+    : topNotifications.filter(
+        (item) => item.Type === filter
+      );
 return (
   <div style={{ padding: "20px" }}>
     <h1>Top Priority Notifications</h1>
-
-    {topNotifications.map((item) => (
+<FilterBar
+  filter={filter}
+  setFilter={setFilter}
+/>
+    {filteredNotifications.map((item) => (
       <div
         key={item.ID}
         style={{
